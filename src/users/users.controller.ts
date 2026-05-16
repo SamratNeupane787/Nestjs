@@ -5,9 +5,7 @@ import { UpdateUserDto } from "./dtos/update-user.dto";
 
 @Controller('users')
 export class UsersController {
-  constructor(private userService: UsersService) {
-    
-  }
+  constructor(private userService: UsersService) {}
 
   @Get()
   getUsers(
@@ -20,9 +18,9 @@ export class UsersController {
 
   @Get(':id')
   getUserById(@Param('id', ParseIntPipe) id: any) {
-    const userService = new UsersService();
+
     console.log(typeof id);
-    return userService.getUserById(id);
+    return this.userService.getUserById(id);
   }
 
   @Post()

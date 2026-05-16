@@ -1,27 +1,33 @@
-import { IsBoolean, IsEmail, IsNotEmpty, IsNumber, IsOptional, IsString, MinLength } from "class-validator";
+import { IsBoolean, IsEmail, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength, minLength, MinLength } from "class-validator";
 
-export class CreatUserDto{
-  @IsNumber()
-  id!:number;
-
-  @IsString({message: 'Name should be a string value'})
+export class CreatUserDto {
+  @IsString({ message: 'First Name should be a string value' })
   @IsNotEmpty()
-  @MinLength(3,{message:"Name should have minimum of 3 characters"})
-  name!:string;
+  @MinLength(3, { message: 'First Name should have minimum of 3 characters' })
+  @MaxLength(100)
+  firstName!: string;
+
+  @IsString({ message: 'Last Name should be a string value' })
+  @IsNotEmpty()
+  @MinLength(3, { message: 'Last Name should have minimum of 3 characters' })
+  @MaxLength(100)
+  lastName!: string;
 
   @IsNumber()
-  age!:number;
-  
+  age!: number;
+
   @IsString()
   @IsOptional()
-  gender!:string;
+  gender!: string;
 
-  @IsEmail({},{message: "Invalid Email Address "})
-  email!:string;
-  
+  @IsEmail({}, { message: 'Invalid Email Address ' })
+  @IsNotEmpty()
+  @MaxLength(100)
+  email!: string;
 
-  @IsBoolean()
-  isMarried!: boolean;
-
-  
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(8, { message: 'Minimum 8 characters' })
+  @MaxLength(100)
+  password!: string;
 }
