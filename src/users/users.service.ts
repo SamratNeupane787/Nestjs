@@ -1,70 +1,49 @@
 import { forwardRef, Inject, Injectable } from "@nestjs/common";
 import { AuthService } from "src/auth/auth.service";
+import { Repository } from "typeorm";
+import { User } from "./user.entity";
+import { InjectRepository } from "@nestjs/typeorm";
+import { CreatUserDto } from "./dtos/create-user.dto";
 
 
 
 
 @Injectable()
 export class UsersService {
-  constructor( private readonly authService: AuthService){}
-  users: {
-    id: number;
-    name: string;
-    email: string;
-    age: number;
-    gender: string;
-    isMarried: boolean;
-    password: string;
-  }[] = [
-    {
-      id: 1,
-      name: 'john',
-      email: 'john@test.com',
-      age: 28,
-      gender: 'male',
-      isMarried: true,
-      password: 'test123@',
-    },
-    {
-      id: 2,
-      name: 'smith',
-      email: 'smith@test.com',
-      age: 22,
-      gender: 'male',
-      isMarried: false,
-      password: 'test123@',
-    },
-    {
-      id: 3,
-      name: 'Samantha',
-      email: 'samantha@test.com',
-      age: 22,
-      gender: 'female',
-      isMarried: false,
-      password: 'test123@',
-    },
-  ];
-
-  getAllUsers() {
-    if(this.authService.isAuthenticated){
-      return this.users;
+  constructor(
+    @InjectRepository(User)
+    private userRepo: Repository<User>
+  ){}
+ 
+  async getAllUsers() {
+    const allUsers = await this.userRepo.find();
+    return{
+      allUsers,
+      message:"All users loaded"
     }
-    return 'You are not logged in'
   }
 
   getUserById(id: number) {
-    return this.users.find((x) => x.id == id);
+    
   }
 
-  createUser(user: {
-    id: number;
-    name: string;
-    age: number;
-    email: string;
-    gender: string;
-    isMarried: boolean;
-    password: string;
-  }) {
-    this.users.push(user);
-  }
+  // public async createUser(userDto:CreatUserDto){
+  //   const emailExits = await this.userRepo.findOne({
+  //     where:{
+  //       email: userDto.email,
+  //     }
+  //   })
+
+  //   if(emailExits){
+  //     return "The user with given email already exist";
+  //   }
+  //   let newUser = await this.userRepo.create(userDto)
+  //   newUser= await this.userRepo.save(newUser)
+  //   if(newUser){
+  //     return {
+  //       data: newUser,
+  //       message:"User created Successfully"
+  //     }
+  //   }
+  // }
 }

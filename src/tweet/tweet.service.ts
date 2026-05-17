@@ -5,6 +5,7 @@ import { text } from 'stream/consumers';
 @Injectable()
 export class TweetService {
   constructor(private readonly userService : UsersService){}
+ 
   tweets:{
     text: string,
     date:Date, 
@@ -25,16 +26,8 @@ export class TweetService {
     }]
 
 
-    getTweets(userId: number){
-      const user = this.userService.getUserById(userId)
-      const tweets=  this.tweets.filter(t => t.userId == userId)
-      const response = tweets.map((item)=>{
-       return{ text: item.text,
-        name: user?.name,
-        date: item.date}
-      })
-
-      return response
-    }
+    getTweets(userId: number){}
+      
+    
   
 }

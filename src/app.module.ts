@@ -6,6 +6,7 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './users/user.entity';
+import { ProfileModule } from './profile/profile.module';
 @Module({
   imports: [
     TweetModule,
@@ -16,7 +17,8 @@ import { User } from './users/user.entity';
       inject:[],
       useFactory: () => ({
         type: 'postgres',
-        entities: [User],
+        // entities: [User],
+        autoLoadEntities:true,
         synchronize: true, //on dev environment strictly no in prod
         host: 'localhost',
         port: 5433,
@@ -25,6 +27,7 @@ import { User } from './users/user.entity';
         database: 'nest',
       }),
     }),
+    ProfileModule,
   ],
   controllers: [AppController],
   providers: [AppService],

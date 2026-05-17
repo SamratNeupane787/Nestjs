@@ -13,12 +13,14 @@ export class CreatUserDto {
   @MaxLength(100)
   lastName!: string;
 
-  @IsNumber()
-  age!: number;
-
   @IsString()
   @IsOptional()
   gender!: string;
+
+  @IsEmail({}, { message: 'Invalid Email Address ' })
+  @IsNotEmpty()
+  @MaxLength(100)
+  username!: string;
 
   @IsEmail({}, { message: 'Invalid Email Address ' })
   @IsNotEmpty()

@@ -10,12 +10,6 @@ export class AuthService {
   isAuthenticated: Boolean = false;
 
   login(email: string, password: string) {
-    const user = this.userService.users.find(
-      (u) => u?.email === email && u?.password === password,
-    );
-    if (user) {
-      return 'MY_TOKEN';
-    }
-    return 'User doesnot exist';
+    
   }
 }
